@@ -1,0 +1,21 @@
+# IDE metadata
+.idea/
+.vscode/
+
+# Java build output
+out/
+build/
+mods/
+*.class
+*.jar
+
+# Generated study-guide files
+generated-data/
+sources.txt
+
+# OS noise
+Thumbs.db
+.DS_Store
+.gradle/
+build/
+.idea/

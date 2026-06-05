@@ -1,0 +1,29 @@
+BUILD AND PROJECT NOTES
+
+1. Stand-alone app:
+   javac -d out src\studyguide\*.java
+   java -cp out studyguide.Main
+
+2. JAR library/app:
+   jar --create --file studyguide.jar --main-class studyguide.Main -C out .
+   java -jar studyguide.jar
+
+3. Eclipse/IDE:
+   Create a Java project, set src as the source folder, then run studyguide.Main.
+
+4. Maven/Gradle/Ant:
+   These tools automate compilation, tests, dependencies, and packaging.
+   This project stays dependency-free so it can compile on a plain JDK.
+   Maven:  mvn package
+   Gradle: gradle run
+   Ant:    ant run
+
+5. Third-party dependencies:
+   - SQLite/MySQL/Oracle JDBC drivers are external JARs.
+   - Jackson/JSON.org are external JSON libraries.
+   The code shows where those APIs fit, while keeping the runnable project standard-JDK only.
+
+6. Profiling/testing intro:
+   - Profiling checks CPU, memory, allocations, and hot methods.
+   - JUnit tests normally live under src/test/java and assert expected behavior.
+   - This guide avoids JUnit as a dependency so it remains runnable with only the JDK.

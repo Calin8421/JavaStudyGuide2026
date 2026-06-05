@@ -1,0 +1,27 @@
+// Gradle build file: another common build automation option.
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'studyguide'
+version = '1.0.0'
+
+java {
+    // Main source stays Java 8 compatible.
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+application {
+    mainClassName = 'studyguide.Main'
+}
+
+sourceSets {
+    main {
+        // Match the command-line teaching layout used in README.md.
+        java {
+            srcDirs = ['src']
+        }
+    }
+}

@@ -1,0 +1,29 @@
+<!-- Ant build file: classic Java build automation. -->
+<project name="java-study-guide" default="run">
+    <property name="src.dir" value="src"/>
+    <property name="out.dir" value="out"/>
+    <property name="main.class" value="studyguide.Main"/>
+
+    <!-- Compile all Java sources from src into out. -->
+    <target name="compile">
+        <mkdir dir="${out.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${out.dir}" includeantruntime="false" source="1.8" target="1.8"/>
+    </target>
+
+    <!-- Run the console study-guide program. -->
+    <target name="run" depends="compile">
+        <java classname="${main.class}" fork="true">
+            <classpath path="${out.dir}"/>
+        </java>
+    </target>
+
+    <!-- Package the compiled classes into an executable JAR. -->
+    <target name="jar" depends="compile">
+        <jar destfile="java-study-guide.jar" basedir="${out.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+</project>
+
