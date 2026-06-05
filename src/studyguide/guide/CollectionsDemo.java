@@ -36,7 +36,6 @@ public class CollectionsDemo {
         System.out.println("\n[1] LIST = ordered collection that allows duplicates");
 
         /*
-         * LOOK HERE:
          * ArrayList keeps insertion order.
          * We can access elements by index.
          */
@@ -49,7 +48,6 @@ public class CollectionsDemo {
         System.out.println("\n[2] MAP = key/value lookup table");
 
         /*
-         * LOOK HERE:
          * HashMap stores values by key.
          * Here the key is person id, and the value is the Person object.
          */
@@ -66,7 +64,6 @@ public class CollectionsDemo {
         System.out.println("\n[3] ITERATOR = object used to walk through a collection");
 
         /*
-         * LOOK HERE:
          * iterator.hasNext() checks if another element exists.
          * iterator.next() returns the next element.
          */
@@ -83,7 +80,6 @@ public class CollectionsDemo {
         System.out.println("\n[4] ALGORITHM = Collections.sort with Comparator");
 
         /*
-         * LOOK HERE:
          * Comparator<Person> defines custom sorting logic.
          * This comparator sorts by person name alphabetically.
          */

@@ -1,6 +1,8 @@
 package studyguide.guide;
 
 import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.ObjectInputStream;
@@ -24,16 +26,17 @@ public class NetworkDemo {
         demonstrateTcp();
         demonstrateUdp();
         demonstrateSerializedObjectOverTcp();
+        demonstrateSerializedObjectOverUdp();
     }
 
     private static void demonstrateTcp() throws Exception {
         System.out.println("\n[1] TCP = reliable connection-oriented communication");
-
+        /// CREATE SOCKET TO RECEIVE DATA
         ServerSocket server = new ServerSocket(0);
         final int port = server.getLocalPort();
 
         /*
-         * LOOK HERE:
+         * Make a thread for the server to listen
          * ServerSocket waits for a client connection with accept().
          */
         Thread serverThread = new Thread(new Runnable() {
@@ -52,7 +55,7 @@ public class NetworkDemo {
         serverThread.start();
 
         /*
-         * LOOK HERE:
+         * Try to send a message to the server
          * Socket connects to the server, sends text, and reads a text response.
          */
         try (Socket client = new Socket("localhost", port);
@@ -74,8 +77,8 @@ public class NetworkDemo {
         final int port = server.getLocalPort();
 
         /*
-         * LOOK HERE:
          * UDP uses DatagramPacket, not a connected stream.
+         * Make a thread for the server to listen
          */
         Thread serverThread = new Thread(new Runnable() {
             @Override
@@ -100,7 +103,9 @@ public class NetworkDemo {
             }
         });
         serverThread.start();
-
+        /*
+         * Try to send a message to the server thru packets
+         */
         try (DatagramSocket client = new DatagramSocket()) {
             byte[] message = "hello udp".getBytes(StandardCharsets.UTF_8);
             client.send(new DatagramPacket(message, message.length, InetAddress.getByName("localhost"), port));
@@ -129,7 +134,6 @@ public class NetworkDemo {
                      ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
                      ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream())) {
                     /*
-                     * LOOK HERE:
                      * The server reads a serialized Person object from the socket.
                      */
                     Person received = (Person) in.readObject();
@@ -147,7 +151,6 @@ public class NetworkDemo {
              ObjectOutputStream out = new ObjectOutputStream(client.getOutputStream());
              ObjectInputStream in = new ObjectInputStream(client.getInputStream())) {
             /*
-             * LOOK HERE:
              * The client writes a Person object instead of plain text.
              */
             out.writeObject(new Person(99, "TCP Object", new Address()));
@@ -158,5 +161,69 @@ public class NetworkDemo {
         serverThread.join();
         System.out.println("Main idea: serialized objects can be transmitted through TCP streams.");
     }
-}
 
+    private static void demonstrateSerializedObjectOverUdp() throws Exception {
+        System.out.println("\n[4] OBJECTS OVER UDP = serialize object into DatagramPacket bytes");
+
+        DatagramSocket server = new DatagramSocket(0);
+        final int port = server.getLocalPort();
+
+        Thread serverThread = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    /*
+                     * UDP receives a packet of bytes. Those bytes contain a
+                     * serialized Person object.
+                     */
+                    byte[] buffer = new byte[4096];
+                    DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
+                    server.receive(packet);
+
+                    ByteArrayInputStream byteInput = new ByteArrayInputStream(
+                            packet.getData(),
+                            0,
+                            packet.getLength());
+                    ObjectInputStream objectInput = new ObjectInputStream(byteInput);
+                    Person received = (Person) objectInput.readObject();
+
+                    System.out.println("UDP server deserialized Person from packet: " + received);
+                } catch (IOException ex) {
+                    ex.printStackTrace();
+                } catch (ClassNotFoundException ex) {
+                    ex.printStackTrace();
+                } finally {
+                    server.close();
+                }
+            }
+        });
+        serverThread.start();
+
+        /*
+         * LOOK HERE:
+         * ObjectOutputStream converts the Person object into bytes first.
+         * DatagramPacket sends those bytes over UDP.
+         */
+        Person person = new Person(77, "UDP Object", new Address("Iasi", "Packet Street"));
+        ByteArrayOutputStream byteOutput = new ByteArrayOutputStream();
+        ObjectOutputStream objectOutput = new ObjectOutputStream(byteOutput);
+        objectOutput.writeObject(person);
+        objectOutput.flush();
+
+        try (DatagramSocket client = new DatagramSocket()) {
+            byte[] data = byteOutput.toByteArray();
+            DatagramPacket packet = new DatagramPacket(
+                    data,
+                    data.length,
+                    InetAddress.getByName("localhost"),
+                    port);
+            client.send(packet);
+            System.out.println("UDP client serialized and sent Person: " + person);
+        }
+
+        serverThread.join();
+        System.out.println("Main idea: UDP can carry serialized object bytes, but packet size/reliability limits still apply.");
+    }
+
+
+}

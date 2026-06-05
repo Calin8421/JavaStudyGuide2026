@@ -118,6 +118,24 @@ public class StudyGuideGui extends JFrame {
                 "network",
                 "src/studyguide/guide/NetworkDemo.java",
                 "src/studyguide/objects/Person.java");
+        addNetworkClassRow(list, "UDP Server - run first",
+                "studyguide.network.UDPServer",
+                "src/studyguide/network/UDPServer.java");
+        addNetworkClassRow(list, "UDP Client - run after UDP Server",
+                "studyguide.network.UDPClient",
+                "src/studyguide/network/UDPClient.java");
+        addNetworkClassRow(list, "UDP Serialized Object Server - run first",
+                "studyguide.network.UDPObjectServer",
+                "src/studyguide/network/UDPObjectServer.java");
+        addNetworkClassRow(list, "UDP Serialized Object Client - run after object server",
+                "studyguide.network.UDPObjectClient",
+                "src/studyguide/network/UDPObjectClient.java");
+        addNetworkClassRow(list, "TCP Server - run first",
+                "studyguide.network.TCPServer",
+                "src/studyguide/network/TCPServer.java");
+        addNetworkClassRow(list, "TCP Client - run after TCP Server",
+                "studyguide.network.TCPClient",
+                "src/studyguide/network/TCPClient.java");
         addDemoRow(list, "Singleton, Factory, lambdas",
                 "patterns",
                 "src/studyguide/guide/PatternsDemo.java",
@@ -134,11 +152,11 @@ public class StudyGuideGui extends JFrame {
                 "exam-apartment",
                 "src/studyguide/guide/ExamApartmentSubjectDemo.java",
                 "src/studyguide/objects/apartment/Apartament.java");
-        addDemoRow(list, "EXAM: SQLite, MongoDB, JavaFX templates",
+        addDemoRow(list, "EXAM: SQLite, MongoDB, Swing template",
                 "exam-external-libs",
                 "src/studyguide/guide/ExamExternalLibrariesDemo.java",
                 null);
-        addDemoRow(list, "Swing MVC callback demo",
+        addDemoRow(list, "Swing GUI: MVC callback demo",
                 "swing-mvc",
                 "src/studyguide/guide/SwingMvcDemo.java",
                 "src/studyguide/objects/CounterController.java");
@@ -220,6 +238,39 @@ public class StudyGuideGui extends JFrame {
         list.add(row);
     }
 
+    private void addNetworkClassRow(JPanel list, String labelText, final String mainClass, final String sourcePath) {
+        JPanel row = new JPanel(new BorderLayout(8, 8));
+        row.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createEtchedBorder(),
+                BorderFactory.createEmptyBorder(8, 8, 8, 8)));
+
+        JLabel label = new JLabel(labelText);
+
+        JButton runClassButton = new JButton("Run class");
+        runClassButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent event) {
+                runJavaClassInCmd(mainClass);
+            }
+        });
+
+        JButton openCodeButton = new JButton("Open code");
+        openCodeButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent event) {
+                openPath(sourcePath);
+            }
+        });
+
+        JPanel buttons = new JPanel();
+        buttons.add(runClassButton);
+        buttons.add(openCodeButton);
+
+        row.add(label, BorderLayout.CENTER);
+        row.add(buttons, BorderLayout.EAST);
+        list.add(row);
+    }
+
     private void runAllDemosInCmd() {
         try {
             /*
@@ -241,6 +292,14 @@ public class StudyGuideGui extends JFrame {
             startCmdWindow("Study Guide Demo - " + demoId, "run-demo.bat", demoId);
         } catch (IOException ex) {
             showError("Could not start selected demo", ex);
+        }
+    }
+
+    private void runJavaClassInCmd(String mainClass) {
+        try {
+            startCmdWindow("Study Guide Class - " + mainClass, "run-class.bat", mainClass);
+        } catch (IOException ex) {
+            showError("Could not start Java class", ex);
         }
     }
 

@@ -7,16 +7,16 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 
 /**
- * Exam demo for SQLite, MongoDB-style storage, and JavaFX-style GUI requirements.
+ * Exam demo for SQLite, MongoDB-style storage, and a Swing GUI template.
  *
  * The generated files compile with the standard JDK. SQLite still needs an
- * SQLite JDBC driver at runtime, but the java.sql code compiles. MongoDB and
- * JavaFX are represented with standard-JDK equivalents so the templates compile
- * on this machine without downloading external libraries.
+ * SQLite JDBC driver at runtime, but the java.sql code compiles. MongoDB is
+ * represented with standard-JDK maps so the template compiles without external
+ * libraries.
  */
 public class ExamExternalLibrariesDemo {
     public static void run() throws IOException {
-        StudyPrinter.section("EXAM SUBJECT: SQLite + MongoDB + JavaFX-style templates");
+        StudyPrinter.section("EXAM SUBJECT: SQLite + MongoDB + Swing load/export template");
 
         File templateFolder = new File("generated-data/templates");
         if (!templateFolder.exists()) {
@@ -26,15 +26,15 @@ public class ExamExternalLibrariesDemo {
 
         File sqlite = new File(templateFolder, "SQLiteRepositoryTemplate.java");
         File mongo = new File(templateFolder, "MongoRepositoryTemplate.java");
-        File javaFxStyle = new File(templateFolder, "JavaFxStyleReportAppTemplate.java");
+        File swingReport = new File(templateFolder, "SwingReportAppTemplate.java");
 
         write(sqlite, sqliteTemplate());
         write(mongo, mongoTemplate());
-        write(javaFxStyle, javaFxStyleTemplate());
+        write(swingReport, swingReportTemplate());
 
         System.out.println("SQLite template written to: " + sqlite.getAbsolutePath());
         System.out.println("MongoDB-style template written to: " + mongo.getAbsolutePath());
-        System.out.println("JavaFX-style Swing load/export template written to: " + javaFxStyle.getAbsolutePath());
+        System.out.println("Swing load/export template written to: " + swingReport.getAbsolutePath());
         System.out.println("These templates compile with the standard JDK. SQLite needs sqlite-jdbc only when you run it.");
     }
 
@@ -126,10 +126,10 @@ public class ExamExternalLibrariesDemo {
                 + "}\n";
     }
 
-    private static String javaFxStyleTemplate() {
+    private static String swingReportTemplate() {
         return ""
                 + "// Standard-JDK GUI template using Swing.\n"
-                + "// It demonstrates the same exam actions as JavaFX: incarcare fisier + export raport.\n"
+                + "// It demonstrates common exam actions: incarcare fisier + export raport.\n"
                 + "import java.awt.BorderLayout;\n"
                 + "import java.awt.Panel;\n"
                 + "import java.io.File;\n"
@@ -141,10 +141,10 @@ public class ExamExternalLibrariesDemo {
                 + "import javax.swing.JScrollPane;\n"
                 + "import javax.swing.JTextArea;\n"
                 + "import javax.swing.SwingUtilities;\n\n"
-                + "public class JavaFxStyleReportAppTemplate extends JFrame {\n"
+                + "public class SwingReportAppTemplate extends JFrame {\n"
                 + "    private static final long serialVersionUID = 1L;\n"
                 + "    private final JTextArea output = new JTextArea();\n\n"
-                + "    public JavaFxStyleReportAppTemplate() {\n"
+                + "    public SwingReportAppTemplate() {\n"
                 + "        super(\"Load / Export Report Demo\");\n"
                 + "        JButton load = new JButton(\"Incarcare fisier\");\n"
                 + "        JButton export = new JButton(\"Export raport\");\n"
@@ -159,7 +159,7 @@ public class ExamExternalLibrariesDemo {
                 + "        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n"
                 + "    }\n\n"
                 + "    public static void main(String[] args) {\n"
-                + "        SwingUtilities.invokeLater(() -> new JavaFxStyleReportAppTemplate().setVisible(true));\n"
+                + "        SwingUtilities.invokeLater(() -> new SwingReportAppTemplate().setVisible(true));\n"
                 + "    }\n\n"
                 + "    private void loadFile() {\n"
                 + "        try {\n"

@@ -51,7 +51,7 @@ public class DemoRunner {
             NetworkDemo.run();
         } else if ("patterns".equals(demoId)) {
             PatternsDemo.run();
-        } else if ("data-formats".equals(demoId)) {
+        } else if ("data-formats".equals(demoId) || "data".equals(demoId) || "xml".equals(demoId) || "nio".equals(demoId)) {
             DataFormatsDemo.run();
         } else if ("exam-rental".equals(demoId)) {
             ExamRentalSubjectDemo.run();

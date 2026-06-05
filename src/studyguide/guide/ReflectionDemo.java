@@ -22,7 +22,6 @@ public class ReflectionDemo {
         System.out.println("\n[1] GENERICS = type-safe reusable classes");
 
         /*
-         * LOOK HERE:
          * Box<T> is generic. Here T becomes Person.
          * That means box.getValue() returns a Person without casting.
          */
@@ -39,7 +38,6 @@ public class ReflectionDemo {
         Person person = new Person(10, "Reflective Ada", new Address("Rome", "R Street"));
 
         /*
-         * LOOK HERE:
          * getDeclaredFields() returns metadata about Person's fields.
          * setAccessible(true) lets this demo read private fields for study.
          */
@@ -55,7 +53,6 @@ public class ReflectionDemo {
         System.out.println("\n[3] ANNOTATIONS = metadata attached to code");
 
         /*
-         * LOOK HERE:
          * AnnotatedService has @ExamTopic("Reflection and annotations").
          * ExamTopic itself uses meta-annotations @Retention and @Target.
          */

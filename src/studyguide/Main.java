@@ -28,7 +28,10 @@ public class Main {
         ExamApartmentSubjectDemo.run();
         ExamExternalLibrariesDemo.run();
 
-        // Swing is GUI code. It is available, but not opened automatically during console study.
-        System.out.println("\nSwing/MVC example class exists: studyguide.guide.SwingMvcDemo.launch();");
+        /*
+         * Swing is GUI code. The explanation is printed in console, but the
+         * window is opened only from the GUI launcher or run-demo swing-mvc.
+         */
+        SwingMvcDemo.explain();
     }
 }

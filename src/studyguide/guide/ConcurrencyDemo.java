@@ -22,12 +22,19 @@ public class ConcurrencyDemo {
         System.out.println("\n[1] EXECUTORSERVICE = manages worker threads for you");
 
         /*
-         * LOOK HERE:
          * Executors.newFixedThreadPool(2) creates a pool with 2 worker threads.
          * We submit Runnable tasks to it instead of creating Thread objects manually.
          */
         ExecutorService pool = Executors.newFixedThreadPool(2);
         try {
+            /// THREAD1
+            pool.submit(new Runnable() {
+                @Override
+                public void run() {
+                    System.out.println("Runnable task executed on thread: " + Thread.currentThread().getName());
+                }
+            });
+            /// THREAD2
             pool.submit(new Runnable() {
                 @Override
                 public void run() {
@@ -48,7 +55,6 @@ public class ConcurrencyDemo {
         ExecutorService pool = Executors.newFixedThreadPool(1);
         try {
             /*
-             * LOOK HERE:
              * Callable<Integer> is like Runnable, but it returns a value.
              */
             Callable<Integer> task = new Callable<Integer>() {
@@ -59,7 +65,6 @@ public class ConcurrencyDemo {
             };
 
             /*
-             * LOOK HERE:
              * submit(task) starts the task and returns a Future.
              * future.get() waits until the result is ready.
              */
@@ -77,7 +82,6 @@ public class ConcurrencyDemo {
         System.out.println("\n[3] FORKJOIN = split a big task into smaller recursive tasks");
 
         /*
-         * LOOK HERE:
          * SumTask extends RecursiveTask<Integer>.
          * It splits an int array range into smaller parts, then combines results.
          */
